@@ -198,7 +198,7 @@ pub struct DecryptedTransaction<'a, AccountId> {
 ## WebZjs Integration Points
 
 ### **crates/webzjs-wallet/src/wallet.rs**
-**Location:** `WebZjs/crates/webzjs-wallet/src/wallet.rs`
+**Location (in WebZjs repo):** `crates/webzjs-wallet/src/wallet.rs`
 
 **Key Method:**
 ```rust
@@ -219,7 +219,7 @@ pub async fn sync(&self) -> Result<(), Error>
 ---
 
 ### **crates/webzjs-wallet/src/bindgen/wallet.rs**
-**Location:** `WebZjs/crates/webzjs-wallet/src/bindgen/wallet.rs`
+**Location (in WebZjs repo):** `crates/webzjs-wallet/src/bindgen/wallet.rs`
 
 **WASM Bindings:**
 ```rust

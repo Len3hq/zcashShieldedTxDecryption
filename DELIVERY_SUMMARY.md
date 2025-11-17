@@ -94,7 +94,7 @@ Located in root directory:
 │   │   └── zcash-tx-decryptor         # Compiled binary (7.5 MB)
 │   └── README.md                      # Full documentation
 │
-├── WebZjs/                             # Browser wallet source
+├── api/                                # HTTP API wrapper around the CLI
 ├── librustzcash/                       # Zcash core libraries
 │
 ├── QUICK_START.md                      # Quick start guide

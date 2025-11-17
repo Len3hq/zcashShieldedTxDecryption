@@ -117,27 +117,14 @@ Transaction → Try decrypt with each wallet's keys → Matched outputs → Stor
 
 ## Repository Map
 
-### Cloned Repositories in this Directory
+### Project layout
 
 ```
 /home/realist/projects/zcashhashtx/
-├── WebZjs/                          # Browser wallet
-│   ├── crates/webzjs-wallet/       # Main wallet crate
-│   └── Cargo.toml                  # Uses zcash_client_backend
-│
-├── librustzcash/                   # Core Zcash libraries
-│   ├── zcash_client_backend/       # ← Main decryption logic
-│   │   ├── src/decrypt.rs          # Core: decrypt_transaction()
-│   │   ├── src/scanning.rs         # Key management
-│   │   ├── src/scan.rs             # Batch processing
-│   │   ├── src/data_api.rs         # Wallet traits
-│   │   └── Cargo.toml
-│   │
-│   ├── zcash_client_memory/        # In-memory wallet database
-│   ├── zcash_primitives/           # Transaction structures
-│   └── zcash_keys/                 # Key derivation
-│
-└── Documentation (this file)
+├── zcash_tx_decryptor/           # Rust CLI tool (this project’s binary)
+├── api/                          # Node/Express HTTP API wrapper
+├── librustzcash/                 # Core Zcash Rust libraries (fork)
+└── *.md                          # Documentation set (this file, guides, examples)
 ```
 
 ### Key File Paths
@@ -151,8 +138,8 @@ Transaction → Try decrypt with each wallet's keys → Matched outputs → Stor
 **Batch Processing:**
 - `librustzcash/zcash_client_backend/src/scan.rs` (lines 1-200)
 
-**WebZjs Entry Point:**
-- `WebZjs/crates/webzjs-wallet/src/bindgen/wallet.rs` (lines 269-290)
+**WebZjs entry point (external repo):**
+- `crates/webzjs-wallet/src/bindgen/wallet.rs` in the WebZjs repository (lines 269-290)
 
 ---
 
@@ -281,20 +268,20 @@ Results: DecryptedOutput[] stored in wallet database
 
 ## Quick Start Commands
 
-### Clone and explore
+### Explore the code
 ```bash
 cd /home/realist/projects/zcashhashtx/
 
-# Explore WebZjs
-cd WebZjs
-find . -name "*.rs" -path "*/wallet.rs" | head -5
-
-# Explore librustzcash
-cd ../librustzcash
+# Explore librustzcash (core decryption logic)
+cd librustzcash
 find . -name "decrypt.rs" -o -name "scanning.rs"
 
-# View core decryption
+# View core decryption function
 cat zcash_client_backend/src/decrypt.rs | head -100
+
+# Explore the CLI wrapper
+cd ../zcash_tx_decryptor
+ls src
 ```
 
 ### Search for concepts

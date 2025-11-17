@@ -4,7 +4,7 @@ This guide walks through running the full stack in this repository:
 
 - **Rust CLI**: `zcash_tx_decryptor` – decrypts/analyzes individual Zcash transactions
 - **Node API**: simple HTTP API that wraps the Rust decryptor and pulls raw transactions from GetBlock
-- **(Optional) Web frontends**: WebZjs browser wallet and Zcash Snap (vendored here as `WebZjs/`)
+- **(Optional) Web frontends**: external WebZjs browser wallet and Zcash Snap (maintained in the separate WebZjs repository, not in this repo)
 
 You can follow only the parts you need:
 
@@ -36,11 +36,10 @@ cargo --version
 
 ### Node.js & package managers
 
-The API and WebZjs tooling require Node:
+The API requires Node:
 
 - Node **>=18**
 - `npm` (comes with Node)
-- `yarn` for the WebZjs workspace (optional but recommended)
 
 Check:
 
@@ -279,37 +278,18 @@ On error (HTTP 500) the server returns:
 
 ## 5. (Optional) WebZjs Web Wallet & Snap
 
-The `WebZjs/` directory is a vendored copy of ChainSafe's WebZjs monorepo. You generally don't need to modify it to use the CLI or API, but you can run it if you want a browser wallet or to experiment with WebZjs directly.
+This repo no longer vendors the WebZjs monorepo. If you want a browser wallet or Snap that uses the same Zcash decryption stack:
 
-### 5.1 Install workspace dependencies
-
-```bash
-cd /home/realist/projects/zcashhashtx/WebZjs
-yarn install
-```
-
-This installs dependencies for the root and all workspaces under `packages/`.
-
-### 5.2 Run the web wallet + Snap in dev mode
-
-From the `WebZjs` root:
+1. Clone the official WebZjs repository in a separate directory:
 
 ```bash
-yarn web-wallet:dev
+git clone https://github.com/ChainSafe/WebZjs.git
+cd WebZjs
 ```
 
-This runs:
+2. Follow its README for installing dependencies and running the web wallet or Snap locally.
 
-- `@chainsafe/webzjs-web-wallet` dev server
-- `@chainsafe/webzjs-zcash-snap` in watch mode
-
-Once running, the web wallet is typically available at `http://localhost:3000`.
-
-For package-specific details, see:
-
-- `WebZjs/packages/web-wallet/README.md`
-- `WebZjs/packages/snap/README.md`
-- `WebZjs/README.md`
+The CLI and API in this repo do not depend on having WebZjs checked out; it is entirely optional and can live in a separate workspace.
 
 ---
 
@@ -325,6 +305,6 @@ A typical end-to-end flow looks like this:
    - `cd api && npm install && npm run dev`
 4. **Trigger analysis**
    - `POST /decrypt` with TXID + UFVK (+ optional height)
-5. **(Optional)**: Run WebZjs web wallet for a browser-based experience.
+5. **(Optional)**: Run the WebZjs web wallet (from the separate WebZjs repo) for a browser-based experience.
 
 This gives you a full path from raw Zcash TXIDs to decrypted, structured transaction analysis via both CLI and HTTP API.
