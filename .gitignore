@@ -1,0 +1,27 @@
+# Node / TypeScript
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+
+# Rust
+target/
+**/target/
+*.rs.bk
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# OS-specific
+.DS_Store
+
+# Logs / temp
+*.log
+*.tmp
