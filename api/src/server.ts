@@ -117,12 +117,7 @@ app.post("/decrypt", async (req, res) => {
   }
 });
 
-const port = 0; // ask OS to assign any available port
+const port = Number(process.env.PORT) || 3000;
 const server = app.listen(port, () => {
-  const address = server.address();
-  if (typeof address === "object" && address && "port" in address) {
-    console.log(`Zcash TX decryptor API listening on port ${address.port}`);
-  } else {
-    console.log("Zcash TX decryptor API listening (port assigned by OS)");
-  }
+  console.log(`Zcash TX decryptor API listening on port ${port}`);
 });
