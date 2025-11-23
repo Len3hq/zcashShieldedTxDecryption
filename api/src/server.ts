@@ -20,7 +20,7 @@ async function fetchRawTx(txid: string): Promise<string> {
   const payload = {
     jsonrpc: "2.0",
     method: "getrawtransaction",
-    params: [txid, 0, null],
+    params: [txid, 0],
     id: "getblock.io",
   };
 
@@ -117,7 +117,7 @@ app.post("/decrypt", async (req, res) => {
   }
 });
 
-const port = Number(process.env.PORT) || 3000;
+const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
 const server = app.listen(port, () => {
   console.log(`Zcash TX decryptor API listening on port ${port}`);
 });
